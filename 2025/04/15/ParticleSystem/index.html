@@ -17,7 +17,7 @@
 <meta property="og:description" content="ParticleSystem">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2025-04-15T02:25:06.000Z">
-<meta property="article:modified_time" content="2025-07-11T03:26:11.442Z">
+<meta property="article:modified_time" content="2025-08-15T01:57:37.177Z">
 <meta property="article:author" content="QAQSly">
 <meta name="twitter:card" content="summary">
   
@@ -218,10 +218,17 @@
 
 <ul>
 <li>Emission 发射模块</li>
+<li>[匀速发射]</li>
 </ul>
 <ol>
-<li>Rate over Time 跟随时间发射粒子数量</li>
-<li>Rate over Dietance 跟随距离发射粒子数量</li>
+<li>Rate over Time 跟随时间发射粒子数量 每秒发射多少个粒子</li>
+<li>Rate over Dietance 跟随距离发射粒子数量 粒子发射器每移动多少米发射多少个粒子</li>
+</ol>
+<ul>
+<li>[爆发发射]</li>
+</ul>
+<ol start="3">
+<li>Bursts</li>
 </ol>
 <ul>
 <li>Shape 发射器形状模块</li>
@@ -271,13 +278,14 @@
 <li>Randomize Rotation 随机化旋转 取值0-1 表示粒子反向（）旋转的概率</li>
 <li>Start Color 粒子初始颜色</li>
 <li>Gravity Modifier 粒子受到重力影响</li>
-<li>Simulatin Space 粒子运动使用的坐标系 本地坐标系 世界坐标系</li>
+<li>Simulatin Space 粒子运动使用的坐标系 本地坐标系(以粒子发生器为中心 火箭的尾焰) 世界坐标系(泡泡枪 已经发射的粒子不随发生器位置改变)</li>
 <li>Simulation Speed 改变粒子系统中所有粒子的速度 取值表示倍数</li>
 <li>Delta Time 调整使用固定时间还是帧刷新粒子状态</li>
 <li>Scaling Mode 缩放粒子系统状态</li>
 <li>Play On Awake 粒子系统启动后是否开启自动播放</li>
 <li>Emitter Velocity Mode 粒子系统的速度模</li>
 <li>Culling Mode 剔除</li>
+<li>Max Particles</li>
 </ul>
 <h1 id="受击特效"><a href="#受击特效" class="headerlink" title="受击特效"></a>受击特效</h1><ol>
 <li>辉光  模拟能量冲击核心发光效果  圆形或者球形粒子  additive shader 短生命周期 0.2 粒子数量 1 一次性 渲染方式 公告板 全视图<br>旋转45度 变成菱形 颜色随生命周期逐渐消失 大小由小变大再变最0 生命周期内旋转 辉光贴图(中间高亮 周围由光晕) 层级3 加法着色器用于发光</li>
@@ -285,6 +293,10 @@
 <li>受击反馈粒子 用于伤害反馈 初始生命周期 初始速度都随机 粒子数量7一次性</li>
 <li>闪光点 生命周期大小波浪变化</li>
 <li>冲击波 表示能量的扩散 有初始旋转 但是无生命周期旋转</li>
+</ol>
+<h1 id="贴图"><a href="#贴图" class="headerlink" title="贴图"></a>贴图</h1><ol>
+<li>render mode  add 去黑</li>
+<li>color mode mul 正片叠底 防止过曝<br>用于 去除黑底贴图</li>
 </ol>
 
       
