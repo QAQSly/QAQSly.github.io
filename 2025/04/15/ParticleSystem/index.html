@@ -17,7 +17,7 @@
 <meta property="og:description" content="ParticleSystem">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2025-04-15T02:25:06.000Z">
-<meta property="article:modified_time" content="2025-08-15T01:57:37.177Z">
+<meta property="article:modified_time" content="2025-08-29T01:40:36.932Z">
 <meta property="article:author" content="QAQSly">
 <meta name="twitter:card" content="summary">
   
@@ -228,7 +228,7 @@
 <li>[爆发发射]</li>
 </ul>
 <ol start="3">
-<li>Bursts</li>
+<li>Bursts<br>time 爆发时间 interval爆发间隔 cycles爆发次数 count爆发数量 probability爆发概率<br>爆炸的时候 粒子发生器只工作一次 loop no start lifetime &#x3D; 0.2粒子存活短 start speed 30 速度快</li>
 </ol>
 <ul>
 <li>Shape 发射器形状模块</li>
@@ -237,15 +237,16 @@
 <li>Raduis Thickness 半径厚度 参数0 粒子分布在最外圈 适合环形和圆圈 参数1 分布在圆形内 适合爆炸 参数0.5 适合渐变 光晕</li>
 </ol>
 <ul>
-<li>Velocity over Lifetime 生命周期内速度变化模块</li>
-<li>Limit Velocity over Lifetime 生命周期内速度约束模块</li>
+<li>Velocity over Lifetime 生命周期内速度变化模块 速度渐变 默认匀速 可以使用 曲线模拟重力等力</li>
+<li>Orbital 轨道速度 Offset 中心偏移 Radial 离心速度</li>
+<li>Limit Velocity over Lifetime 生命周期内速度约束模块 速度衰减 (介质阻力)</li>
 </ul>
 <ol>
 <li>当速度超过阻尼值 开始减少输出</li>
 </ol>
 <ul>
 <li>Inherit Velocity 继承父对象速度， 粒子速度会受到其父对象的移动的影响</li>
-<li>Force over Lifetime 生命周期内受力变化模块</li>
+<li>Force over Lifetime 生命周期内受力变化模块 作用力 (重力, 浮力, 风力, 洋流推力)</li>
 <li>Color voerLifetime 生命周期内颜色变化模块</li>
 <li>Color by Speed 颜色受速度的影响模块</li>
 <li>Size over Lifetime 生命周期内粒子大小变化模块</li>
@@ -253,7 +254,7 @@
 <li>Rotation over Lifetime : 生命周期内方向变化模块</li>
 <li>Rotation by Speed 方向受速度影响模块</li>
 <li>External Forces 粒子受外力影响模块</li>
-<li>Noise 粒子受到随机噪声影响模块</li>
+<li>Noise 粒子受到随机噪声影响模块 来自介质的扰动 Srength 强度 Frequency 频率</li>
 <li>Collision 碰撞模块</li>
 <li>Triggers 触发器模块 粒子雨 使粒子不会达到屋子</li>
 <li>Sub Emitters 子发射器模块 多个粒子系统并行 串行发射粒子</li>
@@ -265,6 +266,8 @@
 </ul>
 <ol>
 <li>Render Alignment View 粒子面向摄像机 Local 粒子与游戏对象变换对齐</li>
+<li>Render Mode Billboard 广告牌</li>
+<li>Stretched Billboard 拉伸广告牌 Length Scale 缩放改为1 将使用的贴图中的指向x轴旋转90 头向左</li>
 </ol>
 <h1 id="初始化模块"><a href="#初始化模块" class="headerlink" title="初始化模块"></a>初始化模块</h1><ul>
 <li>Duration 粒子系统发射粒子的持续时间当开启Looping后， Duration失效</li>
@@ -298,7 +301,18 @@
 <li>render mode  add 去黑</li>
 <li>color mode mul 正片叠底 防止过曝<br>用于 去除黑底贴图</li>
 </ol>
-
+<h1 id="淡入淡出"><a href="#淡入淡出" class="headerlink" title="淡入淡出"></a>淡入淡出</h1><ol>
+<li>透明 -&gt; 颜色 -&gt; 透明 渐变</li>
+</ol>
+<h1 id="平面旋转"><a href="#平面旋转" class="headerlink" title="平面旋转"></a>平面旋转</h1><ol>
+<li>无形状</li>
+<li>无速度</li>
+<li>45&#x2F;s</li>
+<li>lifetime 8</li>
+<li>emission 0.125</li>
+<li>prewarm</li>
+</ol>
+<h1 id="masks-gradients"><a href="#masks-gradients" class="headerlink" title="masks&#x2F;gradients"></a>masks&#x2F;gradients</h1><h1 id="noises-distortions"><a href="#noises-distortions" class="headerlink" title="noises&#x2F;distortions"></a>noises&#x2F;distortions</h1><h1 id="flares"><a href="#flares" class="headerlink" title="flares"></a>flares</h1><h1 id="patterns"><a href="#patterns" class="headerlink" title="patterns"></a>patterns</h1><h1 id="ribbons-trails"><a href="#ribbons-trails" class="headerlink" title="ribbons&#x2F;trails"></a>ribbons&#x2F;trails</h1><h1 id="lightning"><a href="#lightning" class="headerlink" title="lightning"></a>lightning</h1><h1 id="decals"><a href="#decals" class="headerlink" title="decals"></a>decals</h1>
       
     </div>
     
