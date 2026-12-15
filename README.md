@@ -28,11 +28,17 @@ package.json
 .github/workflows/deploy.yml # 推送到 main 后自动构建并部署 Pages
 ```
 
-## 加一篇新笔记
+## 加一篇新笔记（自动进侧边栏）
 
-1. 在 `docs/notes/<分类>/` 下新建 `xxx.md`，第一行写 `# 标题`。
-2. 在 `docs/.vitepress/config.mts` 的 `sidebar` 里加一行 `{ text: '标题', link: '/notes/<分类>/xxx' }`。
-3. `npm run docs:dev` 检查效果 → commit → push → 等 Actions 部署完成。
+侧边栏由 `vitepress-sidebar` 自动扫描 `docs/notes/` 生成，**不用改 `config.mts`**：
+
+1. 在 `docs/notes/<分类>/` 下新建 `xxx.md`（文件名用英文 + 短横线，如 `ray-tracing.md`）
+2. 文件里第一行写 `# 标题`（或 frontmatter 写 `title: 标题`），侧边栏显示的就是这个标题
+3. 分类分组名来自该分类的 `index.md` 的一级标题（如 `# 图形学`）；没有 `index.md` 就用文件夹名
+4. 新建分类：建一个文件夹 + 一个 `index.md`（`# 分类名`）
+5. `npm run docs:dev` 会实时刷新侧边栏；提交推送后 Actions 自动部署
+
+想控制顺序：frontmatter 写 `order: 10`，再把 `config.mts` 里的 `sortMenusByFrontmatterOrder` 设为 `true`（数字小的在前，默认 0）。
 
 ## 部署到 QAQSly.github.io（覆盖现有 Hexo 站点）
 
@@ -71,6 +77,7 @@ package.json
 | 数学公式 | VitePress 内置 `markdown.math: true` + `markdown-it-mathjax3@^4` | `$E=mc^2$` 行内、`$$ ... $$` 块级 |
 | Mermaid 图 | `vitepress-plugin-mermaid` + `mermaid@11` | ` ```mermaid ` 代码块 |
 | 评论 | `@giscus/vue`，挂在 `theme/Layout.vue` 的 `doc-after` 插槽 | 所有文档页底部自动出现；单页关闭：frontmatter 写 `comments: false` |
+| 侧边栏 | `vitepress-sidebar` | 自动扫描 `docs/notes/`，按文件夹分组，加文件即出现 |
 
 > 注意：`markdown-it-mathjax3` 必须用 **^4.x**（VitePress 1.6 的 peer 依赖要求），装 5.x 会导致 `npm install` 报 ERESOLVE。
 

@@ -1,80 +1,71 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { withSidebar } from 'vitepress-sidebar'
 
-export default withMermaid(
-  defineConfig({
-    lang: 'zh-CN',
-    title: 'QAQSly 的学习记录',
-    description: '图形学 / Unity / 服务端 / 工具',
-    lastUpdated: true,
+// ---- 侧边栏：自动扫描 docs/notes/ 生成，加文件不用改这里 ----
+// 在 docs/notes/<分类>/ 下新建 .md 就会自动出现在侧边栏；
+// 分类名取该文件夹 index.md 的标题（没有 index.md 时用文件夹名）。
+const notesSidebarOptions = [
+  {
+    documentRootPath: 'docs',
+    scanStartPath: 'notes',
+    resolvePath: '/notes/',
+    useTitleFromFileHeading: true,     // 标题取文件里的 # 标题
+    useTitleFromFrontmatter: true,     // 或 frontmatter 的 title
+    useFolderTitleFromIndexFile: true, // 分组名取该文件夹 index.md 的标题
+    useFolderLinkFromIndexFile: true,  // 点击分组名跳转到 index.md
+    hyphenToSpace: true,
+    collapsed: false,
+    sortFolderTo: 'top'                // 文件夹排前面，文件排后面
+  }
+]
 
-    // 代码块：Shiki 高亮 + 行号 + 亮/暗主题（无需额外配置，VitePress 内置）
-    markdown: {
-      theme: { light: 'github-light', dark: 'github-dark' },
-      lineNumbers: true,
-      // 数学公式：$...$ 行内、$$...$$ 块级。VitePress 1.6 内置支持（自动使用 markdown-it-mathjax3）
-      math: true
+const vitePressOptions = {
+  lang: 'zh-CN',
+  title: 'QAQSly 的学习记录',
+  description: '图形学 / Unity / 服务端 / 工具',
+  lastUpdated: true,
+
+  // 代码块：Shiki 高亮 + 行号 + 亮/暗主题（VitePress 内置）
+  markdown: {
+    theme: { light: 'github-light', dark: 'github-dark' },
+    lineNumbers: true,
+    // 数学公式：$...$ 行内、$$...$$ 块级（VitePress 1.6 内置，自动用 markdown-it-mathjax3）
+    math: true
+  },
+
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '笔记', link: '/notes/' },
+      { text: 'GitHub', link: 'https://github.com/QAQSly' }
+    ],
+
+    search: {
+      provider: 'local'
     },
 
-    themeConfig: {
-      nav: [
-        { text: '首页', link: '/' },
-        { text: '笔记', link: '/notes/' },
-        { text: 'GitHub', link: 'https://github.com/QAQSly' }
-      ],
+    outline: {
+      level: [2, 3],
+      label: '本页目录'
+    },
 
-      sidebar: {
-        '/notes/': [
-          {
-            text: '示例',
-            items: [
-              { text: '格式示例（代码/公式/Mermaid）', link: '/notes/demo-syntax' }
-            ]
-          },
-          {
-            text: '图形学',
-            items: [
-              { text: '渲染管线', link: '/notes/graphics/rendering-pipeline' },
-              { text: 'Shader 基础', link: '/notes/graphics/shader-basics' }
-            ]
-          },
-          {
-            text: 'Unity',
-            items: [
-              { text: 'RendererFeature', link: '/notes/unity/renderer-feature' }
-            ]
-          },
-          {
-            text: '服务端',
-            items: [
-              { text: 'Epoll 服务器', link: '/notes/server/epoll-server' }
-            ]
-          }
-        ]
-      },
+    docFooter: {
+      prev: '上一篇',
+      next: '下一篇'
+    },
 
-      search: {
-        provider: 'local'
-      },
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/QAQSly' }
+    ],
 
-      outline: {
-        level: [2, 3],
-        label: '本页目录'
-      },
-
-      docFooter: {
-        prev: '上一篇',
-        next: '下一篇'
-      },
-
-      socialLinks: [
-        { icon: 'github', link: 'https://github.com/QAQSly' }
-      ],
-
-      editLink: {
-        pattern: 'https://github.com/QAQSly/QAQSly.github.io/edit/main/docs/:path',
-        text: '在 GitHub 上编辑此页'
-      }
+    editLink: {
+      pattern: 'https://github.com/QAQSly/QAQSly.github.io/edit/main/docs/:path',
+      text: '在 GitHub 上编辑此页'
     }
-  })
+  }
+}
+
+export default withMermaid(
+  defineConfig(withSidebar(vitePressOptions, notesSidebarOptions))
 )
