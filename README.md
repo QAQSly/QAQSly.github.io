@@ -1,0 +1,64 @@
+# QAQSly 学习记录（VitePress）
+
+一个基于 [VitePress](https://vitepress.dev/) 的 Markdown 学习笔记站，部署到 `https://qaqsly.github.io/`（仓库 `QAQSly/QAQSly.github.io`）。
+
+## 本地 / Codespaces 里跑起来
+
+```bash
+npm install
+npm run docs:dev      # 本地开发，默认 http://localhost:5173
+npm run docs:build    # 构建到 docs/.vitepress/dist
+npm run docs:preview  # 预览构建结果
+```
+
+## 目录结构
+
+```
+docs/
+├─ .vitepress/config.mts     # 站点配置：标题、导航、侧边栏、搜索
+├─ index.md                  # 首页
+├─ notes/
+│  ├─ index.md
+│  ├─ graphics/              # 图形学
+│  ├─ unity/                 # Unity
+│  └─ server/                # 服务端
+├─ public/                   # 静态资源（图片、favicon 等，原样复制到产物）
+└─ ...
+package.json
+.github/workflows/deploy.yml # 推送到 main 后自动构建并部署 Pages
+```
+
+## 加一篇新笔记
+
+1. 在 `docs/notes/<分类>/` 下新建 `xxx.md`，第一行写 `# 标题`。
+2. 在 `docs/.vitepress/config.mts` 的 `sidebar` 里加一行 `{ text: '标题', link: '/notes/<分类>/xxx' }`。
+3. `npm run docs:dev` 检查效果 → commit → push → 等 Actions 部署完成。
+
+## 部署到 QAQSly.github.io（覆盖现有 Hexo 站点）
+
+> 原来的仓库里只有 Hexo 生成的 HTML，没有源工程。覆盖前先留一手：
+
+1. **备份**：在 GitHub 仓库页的 branch 下拉里新建 `legacy-hexo` 分支（从 `main` 建），旧站点内容永久保留在该分支。
+2. **切 Pages 来源**：仓库 `Settings → Pages → Build and deployment → Source` 选 **GitHub Actions**。
+3. 打开该仓库的 **Codespaces**，在终端里清掉旧产物、放进本项目文件：
+
+   ```bash
+   # 删除除 .git 以外的所有文件
+   find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+
+   # 把本项目文件放进来（例如上传 zip 后 unzip，或从本机拖入）
+   unzip ../qa-learning-notes.zip -d .     # 注意解压后若多了一层目录，把里面的文件移上来
+
+   git add -A
+   git commit -m "feat: switch site to VitePress learning notes"
+   git push origin main
+   ```
+
+4. 仓库 **Actions** 页看 `Deploy VitePress site to Pages` 跑完（约 1–2 分钟），刷新 `https://qaqsly.github.io/`。
+5. 首次切到 GitHub Actions 时，Pages 会重新部署一次；如果访问出现 404，等 Actions 跑完再刷。
+
+## 说明
+
+- 项目部署在用户主页仓库（`用户名.github.io`），所以不需要设置 `base`；如果以后放到子仓库（`用户名.github.io/项目名`），要在 `config.mts` 里加 `base: '/项目名/'`。
+- `lastUpdated` 依赖 git 历史，工作流里已用 `fetch-depth: 0` 拉取完整历史。
+- 图片放 `docs/public/`，页面里写 `/img.png` 即可。
