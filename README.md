@@ -62,3 +62,31 @@ package.json
 - 项目部署在用户主页仓库（`用户名.github.io`），所以不需要设置 `base`；如果以后放到子仓库（`用户名.github.io/项目名`），要在 `config.mts` 里加 `base: '/项目名/'`。
 - `lastUpdated` 依赖 git 历史，工作流里已用 `fetch-depth: 0` 拉取完整历史。
 - 图片放 `docs/public/`，页面里写 `/img.png` 即可。
+
+## 已开启的功能
+
+| 功能 | 实现 | 用法 |
+|---|---|---|
+| 代码高亮 | VitePress 内置 Shiki（`github-light` / `github-dark`） | ` ```ts `、行高亮 ` ```ts{2,4} `、行号、`::: code-group` |
+| 数学公式 | VitePress 内置 `markdown.math: true` + `markdown-it-mathjax3@^4` | `$E=mc^2$` 行内、`$$ ... $$` 块级 |
+| Mermaid 图 | `vitepress-plugin-mermaid` + `mermaid@11` | ` ```mermaid ` 代码块 |
+| 评论 | `@giscus/vue`，挂在 `theme/Layout.vue` 的 `doc-after` 插槽 | 所有文档页底部自动出现；单页关闭：frontmatter 写 `comments: false` |
+
+> 注意：`markdown-it-mathjax3` 必须用 **^4.x**（VitePress 1.6 的 peer 依赖要求），装 5.x 会导致 `npm install` 报 ERESOLVE。
+
+### Giscus 还需要做的三步
+
+1. 仓库 **Settings → Features → 勾选 Discussions**
+2. 打开 https://github.com/apps/giscus ，点 Install，选择 `QAQSly/QAQSly.github.io`
+3. 打开 https://giscus.app ，填 `QAQSly/QAQSly.github.io`，mapping 选 `pathname`，选一个分类（例如 `Announcements`），复制生成的
+   `categoryId`（形如 `DIC_kwDO…`）填到 `docs/.vitepress/components/Giscus.vue` 的 `categoryId`
+   （`repoId` 已填好为 `R_kgDOOWXvLA`，`category` 填分类名）
+
+改完 commit + push，等 Actions 部署完即可看到评论区。
+
+## 常见问题
+
+- **本地 `npm install` 报 peer 冲突**：确认 `package.json` 里 `markdown-it-mathjax3` 是 `^4.3.2`。
+- **评论区空白**：检查 Discussions 是否开启、giscus app 是否装到这个仓库、`categoryId` 是否填对。
+- **Mermaid 不渲染**：确认代码块标记是 `mermaid`，且 `config.mts` 用 `withMermaid(defineConfig({...}))` 包裹。
+

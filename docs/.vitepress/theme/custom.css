@@ -1,0 +1,6 @@
+/* 评论区与正文的分隔 */
+.giscus-wrapper {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--vp-c-divider);
+}
