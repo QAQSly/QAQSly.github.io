@@ -19,12 +19,3 @@ title: Epoll 服务器
 - 用 **边缘触发（EPOLLET）** 时，读写必须循环到 `EAGAIN`。
 - `EPOLLIN | EPOLLRDHUP` 可以及时感知对端关闭。
 
-## Git 备忘
-
-```bash
-git checkout -b 新分支
-git checkout 分支名
-git branch -d 分支名
-git merge 分支名
-git merge --abort
-```

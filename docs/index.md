@@ -21,6 +21,6 @@ features:
     details: RendererFeature、材质、贴图与管线扩展
     link: /notes/unity/renderer-feature
   - title: 服务端
-    details: epoll、并发、Git 与工程实践
+    details: epoll、并发
     link: /notes/server/epoll-server
 ---
