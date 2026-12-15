@@ -38,7 +38,7 @@ package.json
 4. 新建分类：建一个文件夹 + 一个 `index.md`（`# 分类名`）
 5. `npm run docs:dev` 会实时刷新侧边栏；提交推送后 Actions 自动部署
 
-想控制顺序：frontmatter 写 `order: 10`，再把 `config.mts` 里的 `sortMenusByFrontmatterOrder` 设为 `true`（数字小的在前，默认 0）。
+排序：`sortMenusByFrontmatterOrder` 已开启。分类顺序由该分类 `index.md` 的 frontmatter `order` 决定（图形学 1 / Unity 2 / 服务端 3），同一分类下的文章也可在 frontmatter 写 `order` 控制先后（数字小的在前，缺省 0）。文件夹始终排在文件前面（`sortFolderTo: 'top'`）。
 
 ## 部署到 QAQSly.github.io（覆盖现有 Hexo 站点）
 

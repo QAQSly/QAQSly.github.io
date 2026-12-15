@@ -16,7 +16,8 @@ const notesSidebarOptions = [
     useFolderLinkFromIndexFile: true,  // 点击分组名跳转到 index.md
     hyphenToSpace: true,
     collapsed: false,
-    sortFolderTo: 'top'                // 文件夹排前面，文件排后面
+    sortFolderTo: 'top',               // 文件夹排前面，文件排后面
+    sortMenusByFrontmatterOrder: true  // 按 frontmatter 的 order 排序（数字小的在前，缺省 0）
   }
 ]
 
