@@ -34,6 +34,8 @@ npm run docs:dev
 
 在 [Pages CMS](https://app.pagescms.org/) 中打开本仓库的 `main` 分支，通过“文章与分类”新建或修改文章，通过“图片”上传素材。新文章的文件名需要包含 `.md` 扩展名，例如 `rendering-notes.md`。
 
+正文支持可视化编辑，可直接查看图片、标题、列表和表格，也可切换到 Markdown 源码。这里展示的是编辑器排版，不是博客主题的完整预览。包含公式、Mermaid、代码组或 Vue 组件的页面请从“源码编辑”入口修改；分类介绍页和格式示例也在该入口中。
+
 “创建条目”或“保存”会将内容提交到 GitHub；准备上线时，点击“发布网站”。也可以在 [GitHub Actions](https://github.com/QAQSly/QAQSly.github.io/actions/workflows/deploy.yml) 中手动运行部署工作流。
 
 发布会包含 `main` 上全部已保存的修改，普通提交不会触发部署。仓库为公开仓库，尚未发布到网站的内容也可在源码中查看。

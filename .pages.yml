@@ -11,6 +11,7 @@ content:
     type: collection
     path: docs/notes
     format: yaml-frontmatter
+    exclude: [index.md, demo-syntax.md]
     filename:
       template: '{primary}.md'
       field: create
@@ -31,7 +32,38 @@ content:
         label: 摘要
         type: text
       - name: body
-        label: 正文（Markdown）
+        label: 正文
+        description: 可在编辑器与源码之间切换。公式、Mermaid、代码组等特殊内容请使用左侧的“源码编辑”。
+        type: rich-text
+        options:
+          format: markdown
+          switcher: true
+          media: images
+  - name: source_notes
+    label: 源码编辑
+    type: collection
+    path: docs/notes
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      layout: tree
+      primary: title
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: order
+        label: 排序（数字越小越靠前）
+        type: number
+      - name: description
+        label: 摘要
+        type: text
+      - name: body
+        label: 正文（保留原始语法）
         type: code
         options:
           format: markdown
@@ -39,6 +71,10 @@ content:
     label: 首页
     type: file
     path: docs/index.md
+
+settings:
+  content:
+    merge: true
 
 actions:
   - name: publish
