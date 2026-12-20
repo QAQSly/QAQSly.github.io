@@ -4,3 +4,13 @@
   padding-top: 16px;
   border-top: 1px solid var(--vp-c-divider);
 }
+.home-topics {
+  margin-top: 16px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 959px) {
+  .home-topics { text-align: center; }
+}

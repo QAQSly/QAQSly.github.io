@@ -53,7 +53,7 @@ package.json
 
 仓库是公开的：未发布到博客的已保存内容，也能在 GitHub 源码和历史中看到；这里的“未发布”不代表私密。
 
-文章和分类的链接由文件路径决定，重命名或删除后要同步修改引用它们的链接。侧边栏自动扫描，但分类 index.md 里的手写文章列表需要手动更新。
+文章和分类的链接由文件路径决定，重命名或删除后要同步修改引用它们的链接。首页和笔记总目录会自动扫描全部文章；分类 index.md 里额外手写的文章列表仍需手动更新。
 
 如果后台暂时不可用，可在 GitHub 的 Actions 页面选择 `Deploy VitePress site to Pages`，点击 Run workflow，并选择 main。日常推送不再自动部署。
 
@@ -93,3 +93,16 @@ package.json
 - **评论区空白**：检查 Discussions 是否开启、giscus app 是否装到这个仓库、`categoryId` 是否填对。
 - **Mermaid 不渲染**：确认代码块标记是 `mermaid`，且 `config.mts` 用 `withMermaid(defineConfig({...}))` 包裹。
 
+
+## 首页自动目录
+
+首页的分类卡片和最近更新列表由 `docs/notes/` 自动生成，保存后点击“发布网站”即可刷新，无需手动填写 features。
+
+- 一级文件夹成为分类，子文件夹中的文章归入该一级分类；根目录的独立文章列入“其他笔记”。空分类显示 0 篇。
+- 分类名称优先读取该目录 `index.md` 的 title 或一级标题，缺省使用文件夹名；description 显示为分类说明，order 控制顺序。
+- 不要求新分类必须有 index.md。分类入口跳到自动生成的笔记总目录，避免不存在的分类首页造成 404。
+- 文章使用 title（缺省读取一级标题或文件名），description 显示在首页文章卡片和总目录中。
+- “最近更新”显示最近修改的 6 篇文章，按 Git 提交时间排序；index.md 不作为文章。未提交文件没有时间，不会使用检出时间冒充更新时间。
+- 首页介绍仍在 docs/index.md 的 hero 中编辑。下方主题名称随目录自动更新。
+
+目录逻辑测试：`node --test tests/catalog.test.mjs`；完整构建：`npm run docs:build`。
