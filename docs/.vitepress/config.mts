@@ -39,6 +39,7 @@ const vitePressOptions = {
     nav: [
       { text: '首页', link: '/' },
       { text: '笔记', link: '/notes/' },
+      { text: '写作后台', link: 'https://app.pagescms.org' },
       { text: 'GitHub', link: 'https://github.com/QAQSly' }
     ],
 

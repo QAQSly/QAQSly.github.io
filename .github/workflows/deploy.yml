@@ -1,9 +1,13 @@
 name: Deploy VitePress site to Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context (optional for manual publication)
+        required: false
+        default: '{}'
+        type: string
 
 permissions:
   contents: read
@@ -16,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

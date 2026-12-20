@@ -1,0 +1,51 @@
+media:
+  - name: images
+    label: 图片
+    input: docs/public/uploads
+    output: /uploads
+    categories: [image]
+
+content:
+  - name: notes
+    label: 文章与分类
+    type: collection
+    path: docs/notes
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      layout: tree
+      primary: title
+    create:
+      label: 新建文章
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: order
+        label: 排序（数字越小越靠前）
+        type: number
+      - name: description
+        label: 摘要
+        type: text
+      - name: body
+        label: 正文（Markdown）
+        type: code
+        options:
+          format: markdown
+  - name: home
+    label: 首页
+    type: file
+    path: docs/index.md
+
+actions:
+  - name: publish
+    label: 发布网站
+    workflow: deploy.yml
+    ref: main
+    confirm:
+      title: 发布所有已保存的修改？
+      message: 网站将更新为 main 分支的全部已保存内容。请先保存正在编辑的文章；未保存的内容不会发布。
+      button: 发布网站

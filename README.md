@@ -25,7 +25,7 @@ docs/
 ├─ public/                   # 静态资源（图片、favicon 等，原样复制到产物）
 └─ ...
 package.json
-.github/workflows/deploy.yml # 推送到 main 后自动构建并部署 Pages
+.github/workflows/deploy.yml # 点击发布后构建并部署 Pages
 ```
 
 ## 加一篇新笔记（自动进侧边栏）
@@ -36,32 +36,28 @@ package.json
 2. 文件里第一行写 `# 标题`（或 frontmatter 写 `title: 标题`），侧边栏显示的就是这个标题
 3. 分类分组名来自该分类的 `index.md` 的一级标题（如 `# 图形学`）；没有 `index.md` 就用文件夹名
 4. 新建分类：建一个文件夹 + 一个 `index.md`（`# 分类名`）
-5. `npm run docs:dev` 会实时刷新侧边栏；提交推送后 Actions 自动部署
+5. `npm run docs:dev` 会实时刷新侧边栏；提交推送只保存修改；在网页后台点击“发布网站”后部署
 
 排序：`sortMenusByFrontmatterOrder` 已开启。分类顺序由该分类 `index.md` 的 frontmatter `order` 决定（图形学 1 / Unity 2 / 服务端 3），同一分类下的文章也可在 frontmatter 写 `order` 控制先后（数字小的在前，缺省 0）。文件夹始终排在文件前面（`sortFolderTo: 'top'`）。
 
-## 部署到 QAQSly.github.io（覆盖现有 Hexo 站点）
+## 网页写作后台
 
-> 原来的仓库里只有 Hexo 生成的 HTML，没有源工程。覆盖前先留一手：
+1. 打开 [Pages CMS](https://app.pagescms.org)，使用 GitHub 登录，并将它连接到 `QAQSly/QAQSly.github.io`。首次连接需要仓库所有者授权；只选择这个博客仓库即可。
+2. 选择 `main` 分支，进入“文章与分类”。打开对应分类目录，新建或编辑文章。新建时可指定英文文件名，例如 `my-note.md`。
+3. 编辑标题和 Markdown 正文。正文建议以 `# 标题` 开头。Markdown 编辑器保留 VitePress 提示块、代码组、公式和 Mermaid 原始语法。
+4. 点击 Save 保存到 GitHub。此时可以换电脑登录继续编辑，线上博客不会更新。未点击 Save 的浏览器本地草稿不会跨设备同步。
+5. 在“图片”中上传图片，正文使用 `![说明](/uploads/文件名.png)`。
+6. 准备好后点击“发布网站”，确认发布全部已保存的修改，并查看运行状态。成功后刷新博客。
 
-1. **备份**：在 GitHub 仓库页的 branch 下拉里新建 `legacy-hexo` 分支（从 `main` 建），旧站点内容永久保留在该分支。
-2. **切 Pages 来源**：仓库 `Settings → Pages → Build and deployment → Source` 选 **GitHub Actions**。
-3. 打开该仓库的 **Codespaces**，在终端里清掉旧产物、放进本项目文件：
+保存和发布分开：保存仍由后台自动产生 Git 提交，不需要手动操作 Git。发布是整站发布，会包含 main 上所有已保存的修改，不是只发布当前文章。当前没有单篇文章的独立草稿/发布开关。
 
-   ```bash
-   # 删除除 .git 以外的所有文件
-   find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+仓库是公开的：未发布到博客的已保存内容，也能在 GitHub 源码和历史中看到；这里的“未发布”不代表私密。
 
-   # 把本项目文件放进来（例如上传 zip 后 unzip，或从本机拖入）
-   unzip ../qa-learning-notes.zip -d .     # 注意解压后若多了一层目录，把里面的文件移上来
+文章和分类的链接由文件路径决定，重命名或删除后要同步修改引用它们的链接。侧边栏自动扫描，但分类 index.md 里的手写文章列表需要手动更新。
 
-   git add -A
-   git commit -m "feat: switch site to VitePress learning notes"
-   git push origin main
-   ```
+如果后台暂时不可用，可在 GitHub 的 Actions 页面选择 `Deploy VitePress site to Pages`，点击 Run workflow，并选择 main。日常推送不再自动部署。
 
-4. 仓库 **Actions** 页看 `Deploy VitePress site to Pages` 跑完（约 1–2 分钟），刷新 `https://qaqsly.github.io/`。
-5. 首次切到 GitHub Actions 时，Pages 会重新部署一次；如果访问出现 404，等 Actions 跑完再刷。
+后台配置在 `.pages.yml`；内容仍保存在仓库中，博客仍由 GitHub Pages 托管。首页导航的“写作后台”链接指向外部编辑服务，访客不会因此取得编辑权限。
 
 ## 说明
 
@@ -89,7 +85,7 @@ package.json
    `categoryId`（形如 `DIC_kwDO…`）填到 `docs/.vitepress/components/Giscus.vue` 的 `categoryId`
    （`repoId` 已填好为 `R_kgDOOWXvLA`，`category` 填分类名）
 
-改完 commit + push，等 Actions 部署完即可看到评论区。
+改完并保存后，点击“发布网站”，等 Actions 部署完成即可看到评论区。
 
 ## 常见问题
 
