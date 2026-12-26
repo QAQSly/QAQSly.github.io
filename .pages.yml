@@ -33,7 +33,7 @@ content:
         type: text
       - name: body
         label: 正文
-        description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）。画好后复制为 PNG，回到可视化编辑器粘贴。公式、Mermaid、代码组等特殊内容请使用左侧的“源码编辑”。'
+        description: 可在编辑器与源码之间切换。公式、Mermaid、代码组等特殊内容请使用左侧的“源码编辑”。
         type: rich-text
         options:
           format: markdown
@@ -64,10 +64,21 @@ content:
         type: text
       - name: body
         label: 正文（保留原始语法）
-        description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）。导出 PNG 后上传到“图片”，再用 `![图示](/uploads/文件名.png)` 插入正文。'
         type: code
         options:
           format: markdown
+  - name: excalidraw
+    label: Excalidraw 画板
+    icon: PencilEdit01
+    type: file
+    path: .github/excalidraw.yml
+    operations: false
+    fields:
+      - name: tip
+        label: 保存草稿
+        type: string
+        readonly: true
+        description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）'
   - name: home
     label: 首页
     type: file
