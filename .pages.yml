@@ -119,6 +119,23 @@ content:
             type: string
             readonly: true
             description: '[打开 LaTeXLive 公式编辑器](https://www.latexlive.com/)（新标签页）'
+      - name: graphing
+        label: 函数与坐标
+        icon: Coordinate01
+        type: file
+        path: .github/tools/graphing.yml
+        operations: false
+        fields:
+          - name: coordinates
+            label: 拖动坐标点，观察距离和角度
+            type: string
+            readonly: true
+            description: '[打开 GeoGebra 坐标画板](https://www.geogebra.org/classic?lang=zh-CN)（中文，新标签页）。`abs(P)` 是到原点的距离，`arg(P)` 是与正实轴的夹角。'
+          - name: curve
+            label: 绘制函数图像
+            type: string
+            readonly: true
+            description: '[打开 Desmos 图形计算器](https://www.desmos.com/calculator?lang=zh-CN)（中文，新标签页）'
       - name: compress
         label: 图片压缩
         icon: Image02
