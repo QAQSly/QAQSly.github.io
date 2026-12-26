@@ -67,18 +67,22 @@ content:
         type: code
         options:
           format: markdown
-  - name: excalidraw
-    label: Excalidraw 画板
-    icon: PencilEdit01
-    type: file
-    path: .github/excalidraw.yml
-    operations: false
-    fields:
-      - name: tip
-        label: 保存草稿
-        type: string
-        readonly: true
-        description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）'
+  - name: tools
+    label: 工具
+    type: group
+    items:
+      - name: excalidraw
+        label: Excalidraw 画板
+        icon: PencilEdit01
+        type: file
+        path: .github/excalidraw.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 保存草稿
+            type: string
+            readonly: true
+            description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）'
   - name: home
     label: 首页
     type: file
