@@ -75,7 +75,7 @@ content:
         label: Excalidraw 画板
         icon: PencilEdit01
         type: file
-        path: .github/excalidraw.yml
+        path: .github/tools/excalidraw.yml
         operations: false
         fields:
           - name: tip
@@ -83,6 +83,78 @@ content:
             type: string
             readonly: true
             description: '[打开 Excalidraw 画图](https://excalidraw.com/)（新标签页）'
+      - name: tables
+        label: Markdown 表格
+        icon: Table01
+        type: file
+        path: .github/tools/tables.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 插入表格
+            type: string
+            readonly: true
+            description: '[在线制表（中文）](https://tableconvert.com/zh-cn/markdown-generator) · [导入 Excel 或 CSV](https://www.tablesgenerator.com/markdown_tables)（新标签页）'
+      - name: mermaid
+        label: Mermaid 流程图
+        icon: Flowchart01
+        type: file
+        path: .github/tools/mermaid.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 插入流程图
+            type: string
+            readonly: true
+            description: '[打开 Mermaid Live Editor](https://mermaid.live/)（新标签页）'
+      - name: latex
+        label: LaTeX 公式编辑器
+        icon: Math
+        type: file
+        path: .github/tools/latex.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 插入公式
+            type: string
+            readonly: true
+            description: '[打开 LaTeXLive 公式编辑器](https://www.latexlive.com/)（新标签页）'
+      - name: compress
+        label: 图片压缩
+        icon: Image02
+        type: file
+        path: .github/tools/compress.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 压缩配图
+            type: string
+            readonly: true
+            description: '[打开 Squoosh 压缩图片](https://squoosh.app/)（新标签页）'
+      - name: json_format
+        label: JSON 格式化
+        icon: Code
+        type: file
+        path: .github/tools/json_format.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 整理代码
+            type: string
+            readonly: true
+            description: '[打开 JSONLint 格式化工具](https://jsonlint.com/json-formatter)（新标签页）'
+      - name: color_picker
+        label: 在线取色器
+        icon: ColorPicker
+        type: file
+        path: .github/tools/color_picker.yml
+        operations: false
+        fields:
+          - name: tip
+            label: 复制色值
+            type: string
+            readonly: true
+            description: '[打开 HTML Color Codes 取色器](https://htmlcolorcodes.com/color-picker/)（新标签页）'
   - name: home
     label: 首页
     type: file
